@@ -35,10 +35,12 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebas
 
     // Start the API while the patient fills in the sign-in form.
     // The health request contains no account information.
+    if (typeof fetch === "function" && typeof AbortSignal !== "undefined") {
     fetch("https://amal-medical-assistant.onrender.com/health", {
       cache: "no-store",
       signal: AbortSignal.timeout(90000)
-    }).catch(() => {});
+    }).catch(() => {})
+    };
 
     window.showForm = (id) => {
       document.querySelectorAll(".container > div").forEach(div => div.classList.add("hidden"));
