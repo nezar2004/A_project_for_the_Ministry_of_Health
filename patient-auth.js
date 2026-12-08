@@ -33,6 +33,13 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebas
     document.getElementById("loginPassword").addEventListener("keydown", e => { if (e.key === "Enter") document.getElementById("loginBtn").click(); });
     const db = getFirestore(app);
 
+    // Start the API while the patient fills in the sign-in form.
+    // The health request contains no account information.
+    fetch("https://amal-medical-assistant.onrender.com/health", {
+      cache: "no-store",
+      signal: AbortSignal.timeout(90000)
+    }).catch(() => {});
+
     window.showForm = (id) => {
       document.querySelectorAll(".container > div").forEach(div => div.classList.add("hidden"));
       document.getElementById(id).classList.remove("hidden");
@@ -127,13 +134,20 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebas
       const password=document.getElementById("loginPassword").value;
       if(!isValidNationalID(nationalID)||!password){alert(Amal.text("أدخل الرقم الوطني من 10 أرقام وكلمة المرور", "Enter your 10-digit national ID and password"));return;}
       const button=document.getElementById("loginBtn");if(button.disabled)return;button.disabled=true;
+      const originalLabel = button.textContent;
+      button.textContent = Amal.text("جارٍ التحقق من الحساب…", "Verifying your account…");
+      button.setAttribute("aria-busy", "true");
       try {
         const response=await fetch("https://amal-medical-assistant.onrender.com/api/patient-login",{method:"POST",headers:{"Content-Type":"application/json"},cache:"no-store",signal:AbortSignal.timeout(90000),body:JSON.stringify({nationalID,password})});
         const result=await response.json();if(!response.ok)throw new Error(result.answer||"Login failed");
         await signInWithEmailAndPassword(auth,result.email,password);
         window.location.href="Patient_booking_page.html";
       }catch(error){alert(Amal.text("تعذر الدخول. تحقق من الرقم الوطني وكلمة المرور، أو حاول بعد دقيقة.","Unable to sign in. Check your national ID and password, or retry in a minute."));}
-      finally{button.disabled=false;}
+      finally {
+        button.disabled = false;
+        button.textContent = originalLabel;
+        button.removeAttribute("aria-busy");
+      }
     };
 
     document.getElementById("forgotBtn").onclick = async () => {
