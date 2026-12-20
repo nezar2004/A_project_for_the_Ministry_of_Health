@@ -26,6 +26,7 @@ if (typeof fetch === "function" && typeof AbortSignal !== "undefined") {
 }
 
 function showError(message) {
+  window.AmalDoctorLoginFeedback?.setState("idle");
   loginError.textContent = message;
   loginError.style.display = "block";
   loginSuccess.style.display = "none";
@@ -34,6 +35,7 @@ function showError(message) {
 function openDashboard() {
   if (redirected) return;
   redirected = true;
+  window.AmalDoctorLoginFeedback?.setState("opening");
   // Session metadata is not an authorization source. The dashboard verifies
   // the signed-in UID, email, project and enabled doctorAccess record via the API.
   window.sessionStorage.removeItem("doctorAuth");
@@ -63,6 +65,7 @@ form?.addEventListener("submit", async event => {
   }
   signingIn = true;
   const originalLabel = button.textContent;
+  window.AmalDoctorLoginFeedback?.setState("signing-in");
   button.disabled = true;
   button.setAttribute("aria-busy", "true");
   button.textContent = Amal.text("جارٍ تسجيل الدخول…", "Signing in…");
@@ -94,3 +97,4 @@ window.togglePassword = (inputId, toggle) => {
 document.getElementById("goHomeBtn")?.addEventListener("click", () => {
   window.location.href = "index.html";
 });
+window.AmalDoctorLoginFeedback?.setState("ready");
