@@ -370,15 +370,19 @@ function normalizeFacilityType(type) {
 	  }
 
 	  try {
-		const deptSnap = await window.getDocs(
-		  window.collection(window.db, "hospitals", String(hospId), "departments")
+		let deptSnap = await window.getDocs(
+		  window.query(window.collection(window.db, "departments"), window.where("hospital_ref", "==", String(hospId)))
 		);
 
-		Departments = deptSnap.docs.map(deptDoc => {
+		if (deptSnap.empty) {
+          deptSnap = await window.getDocs(window.collection(window.db, "hospitals", String(hospId), "departments"));
+        }
+        Departments = deptSnap.docs.map(deptDoc => {
 		  const deptRaw = deptDoc.data();
 		  return {
 			...deptRaw,
-			docId: deptDoc.id,
+			docId: deptRaw.legacy_doc_id || deptDoc.id,
+            catalog_doc_id: deptDoc.id,
 			id: deptRaw.id ?? deptDoc.id,
 			hospital_id: h.id
 		  };
@@ -493,23 +497,19 @@ function normalizeFacilityType(type) {
 	  }
 
 	  try {
-		const doctorsSnap = await window.getDocs(
-		  window.collection(
-			window.db,
-			"hospitals",
-			String(bookingState.hospital.docId),
-			"departments",
-			String(bookingState.department.docId),
-			"doctors"
-		  )
+		let doctorsSnap = await window.getDocs(
+		  window.query(window.collection(window.db, "doctors"), window.where("department_ref", "==", bookingState.department.catalog_doc_id || "legacy"))
 		);
 
-		doctors = doctorsSnap.docs.map(docDoc => {
+		if (doctorsSnap.empty) {
+          doctorsSnap = await window.getDocs(window.collection(window.db, "hospitals", String(bookingState.hospital.docId), "departments", String(bookingState.department.docId), "doctors"));
+        }
+        doctors = doctorsSnap.docs.map(docDoc => {
 		  const docRaw = docDoc.data();
 
 		  return {
 			...docRaw,
-			docId: docDoc.id,
+			docId: docRaw.legacy_doc_id || docDoc.id,
 
 			// نخلي id هو المفتاح الثابت للدكتور إن وجد
 			id: docRaw.doctorKey ?? docRaw.id ?? docDoc.id,
