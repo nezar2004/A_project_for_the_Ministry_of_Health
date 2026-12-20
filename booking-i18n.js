@@ -46,7 +46,7 @@ const translations = {
     step9_li_4: "القسم الطبي",
     step9_li_5: "اسم الطبيب",
     step9_li_6: "التاريخ والوقت",
-    step9_li_7: "التكلفة النهائية إن وجدت",
+    step9_li_7: "تأكيد الرسوم مع الجهة الطبية",
     step9_desc_2: "بعد ذلك تدخل بياناتك الشخصية وتضغط على زر تأكيد الحجز لإرسال الطلب بنجاح.",
 
     chat_title: "المساعد الطبي",
@@ -165,7 +165,7 @@ const translations = {
     step9_li_4: "Medical department",
     step9_li_5: "Doctor name",
     step9_li_6: "Date and time",
-    step9_li_7: "Final cost if any",
+    step9_li_7: "Confirm fees with the medical facility",
     step9_desc_2: "Then enter your personal details and press confirm booking to send the request successfully.",
 
     chat_title: "Medical Assistant",

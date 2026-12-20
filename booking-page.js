@@ -3,6 +3,7 @@ function normalizeFacilityType(type) {
 
 		if (["governmental", "government", "gov", "حكومي"].includes(t)) return "governmental";
 		if (["private", "خاص"].includes(t)) return "private";
+        if (["military", "عسكري"].includes(t)) return "military";
 		if (["healthcenter", "health center", "مركز صحي"].includes(t)) return "healthCenter";
 		if (["medicalcenter", "medical center", "مركز طبي"].includes(t)) return "medicalCenter";
 
@@ -249,7 +250,7 @@ function normalizeFacilityType(type) {
 		card.innerHTML = `
 		  <div class="card-body p-0">
 			<i class="fas fa-map-marker-alt fa-lg mb-2 text-primary"></i>
-			<strong>${escapeHtml(Amal.language() === "ar" ? ({Amman:"عمّان",Irbid:"إربد",Zarqa:"الزرقاء",Balqa:"البلقاء",Karak:"الكرك",Maan:"معان",Tafila:"الطفيلة",Jerash:"جرش",Ajloun:"عجلون",Madaba:"مادبا",Aqaba:"العقبة",Mafraq:"المفرق"}[g] || g) : g)}</strong>
+			<strong>${escapeHtml(Amal.governorate(g))}</strong>
 		  </div>
 		`;
 
@@ -312,7 +313,7 @@ function normalizeFacilityType(type) {
 		container.innerHTML = `
 		  <div class="col-12 p-3 text-muted">
 			<i class="fas fa-info-circle me-2"></i>
-			No facilities are currently available.
+			${Amal.text("لا توجد جهات طبية متاحة حاليًا.", "No facilities are currently available.")}
 		  </div>
 		`;
 		return;
@@ -330,7 +331,7 @@ function normalizeFacilityType(type) {
 		card.innerHTML = `
 		  <div>
 			<strong>${escapeHtml(h.name)}</strong>
-			<div class="small text-muted">${escapeHtml(h.type)} — ${escapeHtml(h.gov)}</div>
+			<div class="small text-muted">${escapeHtml(Amal.facilityType(h.type))} — ${escapeHtml(Amal.governorate(h.gov))}</div>
 		  </div>
 		`;
 
@@ -364,7 +365,7 @@ function normalizeFacilityType(type) {
 		c.innerHTML = `
 		  <div class="col-12 text-muted p-3">
 			<i class="fas fa-spinner fa-spin me-2"></i>
-			Loading departments...
+			${Amal.text("جاري تحميل الأقسام...", "Loading departments...")}
 		  </div>
 		`;
 	  }
@@ -397,7 +398,7 @@ function normalizeFacilityType(type) {
 		  c.innerHTML = `
 			<div class="col-12 text-danger p-3">
 			  <i class="fas fa-exclamation-circle me-2"></i>
-			  Failed to load departments.
+			  ${Amal.text("تعذر تحميل الأقسام. حاول مرة أخرى.", "Failed to load departments. Please retry.")}
 			</div>
 		  `;
 		}
@@ -416,7 +417,7 @@ function normalizeFacilityType(type) {
 		c.innerHTML = `
 		  <div class="col-12 text-muted p-3">
 			<i class="fas fa-info-circle me-2"></i>
-			Select the hospital first to view the departments.
+			${Amal.text("اختر المستشفى أولًا لعرض الأقسام.", "Select the hospital first to view the departments.")}
 		  </div>
 		`;
 		return;
@@ -433,7 +434,7 @@ function normalizeFacilityType(type) {
 		c.innerHTML = `
 		  <div class="col-12 text-muted p-3">
 			<i class="fas fa-exclamation-triangle me-2"></i>
-			There are no departments available for this hospital.
+			${Amal.text("لا توجد أقسام متاحة لهذا المستشفى.", "There are no departments available for this hospital.")}
 		  </div>
 		`;
 		return;
@@ -451,7 +452,7 @@ function normalizeFacilityType(type) {
 		card.innerHTML = `
 		  <div>
 			<strong>${escapeHtml(d.title)}</strong>
-			<div class="small text-muted">${Amal.text("التكلفة التقديرية:", "Estimated cost:")} ${escapeHtml(Amal.money(d.basePrice))}</div>
+
 		  </div>
 		`;
 
@@ -491,7 +492,7 @@ function normalizeFacilityType(type) {
 		c.innerHTML = `
 		  <div class="col-12 text-muted p-3">
 			<i class="fas fa-spinner fa-spin me-2"></i>
-			Loading doctors...
+			${Amal.text("جاري تحميل الأطباء...", "Loading doctors...")}
 		  </div>
 		`;
 	  }
@@ -533,7 +534,7 @@ function normalizeFacilityType(type) {
 		  c.innerHTML = `
 			<div class="col-12 text-danger p-3">
 			  <i class="fas fa-exclamation-circle me-2"></i>
-			  Failed to load doctors.
+			  ${Amal.text("تعذر تحميل الأطباء. حاول مرة أخرى.", "Failed to load doctors. Please retry.")}
 			</div>
 		  `;
 		}
@@ -548,7 +549,7 @@ function normalizeFacilityType(type) {
 		c.innerHTML = `
 		  <div class="col-12 text-muted p-3">
 			<i class="fas fa-info-circle me-2"></i>
-			Select the hospital and department first.
+			${Amal.text("اختر المستشفى والقسم أولًا.", "Select the hospital and department first.")}
 		  </div>
 		`;
 		return;
@@ -558,7 +559,7 @@ function normalizeFacilityType(type) {
 		c.innerHTML = `
 		  <div class="col-12 text-muted p-3">
 			<i class="fas fa-exclamation-triangle me-2"></i>
-			No doctors available.
+			${Amal.text("لا يوجد أطباء متاحون.", "No doctors available.")}
 		  </div>
 		`;
 		return;
@@ -664,8 +665,8 @@ function normalizeFacilityType(type) {
 
 	  const html = `
 		<div class="row">
-		  <div class="col-6 mb-2"><div class="small text-muted"><i class="fas fa-map-marker-alt me-1"></i> ${Amal.text("المحافظة", "Governorate")}</div><strong>${escapeHtml(bookingState.gov || '-')}</strong></div>
-		  <div class="col-6 mb-2"><div class="small text-muted"><i class="fas fa-building me-1"></i> ${Amal.text("نوع المنشأة", "Facility type")}</div><strong>${escapeHtml(bookingState.facilityType || '-')}</strong></div>
+		  <div class="col-6 mb-2"><div class="small text-muted"><i class="fas fa-map-marker-alt me-1"></i> ${Amal.text("المحافظة", "Governorate")}</div><strong>${escapeHtml(Amal.governorate(bookingState.gov))}</strong></div>
+		  <div class="col-6 mb-2"><div class="small text-muted"><i class="fas fa-building me-1"></i> ${Amal.text("نوع المنشأة", "Facility type")}</div><strong>${escapeHtml(Amal.facilityType(bookingState.facilityType))}</strong></div>
 		</div>
 		<hr class="my-2">
 		<div class="row">
@@ -681,7 +682,7 @@ function normalizeFacilityType(type) {
 		</div>
 		<hr class="my-2">
 		<div class="row align-items-center">
-		  <div class="col-6"><div class="small text-muted"><i class="fas fa-money-bill-wave me-1"></i> ${Amal.text("التكلفة التقديرية", "Estimated cost")}</div><h4 class="mb-0 text-success">${escapeHtml(Amal.money(bookingState.price))}</h4></div>
+		  <div class="col-12 mb-2 small text-muted">${Amal.text("تُؤكَّد رسوم الخدمة مع الجهة الطبية مباشرةً.", "Confirm service fees directly with the medical facility.")}</div>
 		  <div class="col-6 text-end small text-muted"><i class="fas fa-shield-alt me-1"></i> ${Amal.text("التأمين:", "Insurance:")} ${bookingState.hasInsurance ? Amal.text("نعم", "Yes") : Amal.text("لا", "No")}</div>
 		</div>
 	  `;
@@ -966,13 +967,22 @@ function normalizeFacilityType(type) {
 		overlay.classList.remove("active");
 	  }
 
-	  if (chatToggle) {
-		chatToggle.addEventListener("click", () => {
-		  reminderPanel.classList.remove("active");
-		  chatWidget.classList.add("active");
-		  overlay.classList.add("active");
-		});
-	  }
+	  function openPanel(panel) {
+        closeAllPanels();
+        panel.classList.add("active");
+        overlay.classList.add("active");
+        const menu = document.getElementById("mainNav");
+        if (menu?.classList.contains("show")) bootstrap.Collapse.getOrCreateInstance(menu, {toggle:false}).hide();
+      }
+      chatToggle?.addEventListener("click", () => openPanel(chatWidget));
+      document.querySelector('[data-open-panel="chat"]')?.addEventListener("click", event => {
+        event.preventDefault();
+        openPanel(chatWidget);
+      });
+      document.querySelector('[data-open-panel="reminders"]')?.addEventListener("click", event => {
+        event.preventDefault();
+        openPanel(reminderPanel);
+      });
 
 	  if (closeChat) {
 		closeChat.addEventListener("click", () => {
@@ -985,9 +995,7 @@ function normalizeFacilityType(type) {
 
 	  if (openReminderPanel) {
 		openReminderPanel.addEventListener("click", () => {
-		  chatWidget.classList.remove("active");
-		  reminderPanel.classList.add("active");
-		  overlay.classList.add("active");
+          openPanel(reminderPanel);
 		});
 	  }
 

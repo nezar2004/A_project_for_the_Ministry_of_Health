@@ -21,3 +21,31 @@ html[dir="ltr"] .fa-arrow-left, html[dir="ltr"] .fa-arrow-right { transform: rot
 .form-card .input-label, .form-card .title, .toggle-pass, .text-link { color: #145c46; }
 .main-btn { background: #176b55 !important; color: #fff !important; }
 input::placeholder, textarea::placeholder { color: #64748b !important; opacity: 1; }
+
+/* Keep support panels inside the viewport, including mobile browser toolbars. */
+#chat-widget, #reminderPanel {
+  position: fixed;
+  top: 0 !important;
+  right: 0 !important;
+  left: auto !important;
+  bottom: auto !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  transform: translateX(100%);
+  transition: transform .3s ease;
+  pointer-events: none;
+  z-index: 10001;
+}
+#chat-widget.active, #reminderPanel.active {
+  transform: translateX(0);
+  pointer-events: auto;
+}
+#chat-widget .chat-box { min-height: 0; }
+#chat-widget .chat-body { flex: 1 1 auto; min-height: 0; }
+#chat-widget .panel-header, #chat-widget .chat-input { flex-shrink: 0; }
+#chat-widget .chat-input {
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+}
+#chat-widget .chat-input input { min-width: 0; }
+#chat-widget .chat-input button { flex-shrink: 0; }
+#mainNav.show { max-height: calc(100dvh - 80px); overflow-y: auto; }
