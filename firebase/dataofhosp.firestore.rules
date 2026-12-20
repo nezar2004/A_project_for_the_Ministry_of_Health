@@ -13,6 +13,8 @@ service cloud.firestore {
         }
       }
     }
+    match /departments/{departmentId} { allow read: if true; allow write: if false; }
+    match /doctors/{doctorId} { allow read: if true; allow write: if false; }
     match /{document=**} { allow read, write: if false; }
   }
 }
