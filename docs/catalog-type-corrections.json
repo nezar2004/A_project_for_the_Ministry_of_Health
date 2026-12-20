@@ -1,0 +1,254 @@
+{
+  "project": "dataofhosp",
+  "collection": "hospitals",
+  "changes": [
+    {
+      "id": "0GHYwU4IoX17e1GPQmhA",
+      "name": "المستشفى الأهلي",
+      "governorate": "Amman",
+      "from": "governmental",
+      "to": "private",
+      "source": "https://phajordan.org/عمان"
+    },
+    {
+      "id": "0YHYl6R3eiWkF7kmMfg2",
+      "name": "المستشفى الاستشاري",
+      "governorate": "Amman",
+      "from": "governmental",
+      "to": "private",
+      "source": "https://phajordan.org/عمان"
+    },
+    {
+      "id": "B6UeJb3N6mkwsBuolu8W",
+      "name": "مستشفى الإسراء",
+      "governorate": "Amman",
+      "from": "governmental",
+      "to": "private",
+      "source": "https://phajordan.org/عمان"
+    },
+    {
+      "id": "Etxrk0BHCbPHCS6EjqdE",
+      "name": "المستشفى الإسلامي / عمّان",
+      "governorate": "Amman",
+      "from": "governmental",
+      "to": "private",
+      "source": "https://phajordan.org/عمان"
+    },
+    {
+      "id": "8iQEjkWT80PYZL7jp3Rb",
+      "name": "مستشفى الأقصى",
+      "governorate": "Amman",
+      "from": "governmental",
+      "to": "private",
+      "source": "https://phajordan.org/عمان"
+    },
+    {
+      "id": "Rtq6SFKHzs9rLJzJf0ai",
+      "name": "مستشفى ابن الهيثم",
+      "governorate": "Amman",
+      "from": "governmental",
+      "to": "private",
+      "source": "https://phajordan.org/عمان"
+    },
+    {
+      "id": "cW3XpcQty2hGcfAzbrCs",
+      "name": "مستشفى الأردن",
+      "governorate": "Amman",
+      "from": "governmental",
+      "to": "private",
+      "source": "https://phajordan.org/عمان"
+    },
+    {
+      "id": "jimeUtlkXmaXT5YgC22X",
+      "name": "مستشفى الاستقلال",
+      "governorate": "Amman",
+      "from": "governmental",
+      "to": "private",
+      "source": "https://phajordan.org/عمان"
+    },
+    {
+      "id": "xUZO7D2FDlyncB39nqu1",
+      "name": "المستشفى الإيطالي / عمّان",
+      "governorate": "Amman",
+      "from": "governmental",
+      "to": "private",
+      "source": "https://phajordan.org/عمان"
+    },
+    {
+      "id": "9GWs9mpgUvS6fp5g509o",
+      "name": "مستشفى الرازي الجديد",
+      "governorate": "Zarqa",
+      "from": "governmental",
+      "to": "private",
+      "source": "https://phajordan.org/الزرقاء"
+    },
+    {
+      "id": "jbDuRdi5OCcKGZys0LQi",
+      "name": "مستشفى جبل الزيتون",
+      "governorate": "Zarqa",
+      "from": "governmental",
+      "to": "private",
+      "source": "https://phajordan.org/الزرقاء"
+    },
+    {
+      "id": "iX1wzZyZ7rsKBn5CUIm7",
+      "name": "مستشفى قصر شبيب",
+      "governorate": "Zarqa",
+      "from": "governmental",
+      "to": "private",
+      "source": "https://phajordan.org/الزرقاء"
+    },
+    {
+      "id": "EFiHWZfe58Th3f8u7feX",
+      "name": "مستشفى إربد الإسلامي",
+      "governorate": "Irbid",
+      "from": "governmental",
+      "to": "private",
+      "source": "https://phajordan.org/اربد"
+    },
+    {
+      "id": "Pob4mt12oxHpzuIiG8q7",
+      "name": "مستشفى ابن النفيس",
+      "governorate": "Irbid",
+      "from": "governmental",
+      "to": "private",
+      "source": "https://phajordan.org/اربد"
+    },
+    {
+      "id": "LpObh3RAflHu449vG3Xd",
+      "name": "مستشفى راهبات الوردية",
+      "governorate": "Irbid",
+      "from": "governmental",
+      "to": "private",
+      "source": "https://phajordan.org/اربد"
+    },
+    {
+      "id": "TzedzRjX2ozeUSqXVzV5",
+      "name": "مستشفى المحبة",
+      "governorate": "Madaba",
+      "from": "governmental",
+      "to": "private",
+      "source": "https://phajordan.org/مادبا"
+    },
+    {
+      "id": "7lLRj6lZ905slZwJHl98",
+      "name": "مستشفى السلام",
+      "governorate": "Karak",
+      "from": "governmental",
+      "to": "private",
+      "source": "https://phajordan.org/الكرك"
+    },
+    {
+      "id": "xjMKJLpVvDUbKU5TR1c9",
+      "name": "المستشفى الإيطالي / الكرك",
+      "governorate": "Karak",
+      "from": "governmental",
+      "to": "private",
+      "source": "https://phajordan.org/الكرك"
+    },
+    {
+      "id": "0B75OoRXruyYBVQHo2si",
+      "name": "المستشفى الإسلامي / العقبة",
+      "governorate": "Aqaba",
+      "from": "governmental",
+      "to": "private",
+      "source": "https://phajordan.org/العقبة"
+    },
+    {
+      "id": "geDm0GdtnJWAoh9Qoyyi",
+      "name": "مدينة الحسين الطبية",
+      "governorate": "Amman",
+      "from": "governmental",
+      "to": "military",
+      "source": "https://jrms.jaf.mil.jo/contents/Hospitalsar.aspx"
+    },
+    {
+      "id": "4FqKGDAKQ1AW8Wtqcdjp",
+      "name": "مستشفى الحسين",
+      "governorate": "Amman",
+      "from": "governmental",
+      "to": "military",
+      "source": "https://jrms.jaf.mil.jo/contents/Hospitalsar.aspx"
+    },
+    {
+      "id": "UPU9NMNNim6UUBZLFBA3",
+      "name": "مستشفى الملكة رانيا للأطفال",
+      "governorate": "Amman",
+      "from": "governmental",
+      "to": "military",
+      "source": "https://jrms.jaf.mil.jo/contents/Hospitalsar.aspx"
+    },
+    {
+      "id": "H8Cr8893NjoFitLP95Z9",
+      "name": "مركز الملكة علياء لأمراض وجراحة القلب",
+      "governorate": "Amman",
+      "from": "governmental",
+      "to": "military",
+      "source": "https://jrms.jaf.mil.jo/contents/Hospitalsar.aspx"
+    },
+    {
+      "id": "txrpiwXwFXKOO4jyK1Df",
+      "name": "مستشفى الملكة علياء",
+      "governorate": "Amman",
+      "from": "governmental",
+      "to": "military",
+      "source": "https://jrms.jaf.mil.jo/contents/Hospitalsar.aspx"
+    },
+    {
+      "id": "V8lSNVHKUrf7y3p6gwt4",
+      "name": "مستشفى الأمير هاشم بن الحسين",
+      "governorate": "Zarqa",
+      "from": "governmental",
+      "to": "military",
+      "source": "https://jrms.jaf.mil.jo/contents/Hospitalsar.aspx"
+    },
+    {
+      "id": "ZQjX9lY2aW1PnsvsYPVB",
+      "name": "مستشفى الأمير هاشم بن عبدالله الثاني",
+      "governorate": "Aqaba",
+      "from": "governmental",
+      "to": "military",
+      "source": "https://jrms.jaf.mil.jo/contents/Hospitalsar.aspx"
+    },
+    {
+      "id": "AKDvFwPaHJH663azfbMR",
+      "name": "مستشفى الأمير زيد بن الحسين",
+      "governorate": "Tafila",
+      "from": "governmental",
+      "to": "military",
+      "source": "https://jrms.jaf.mil.jo/contents/Hospitalsar.aspx"
+    },
+    {
+      "id": "rBL6sdLyU2AwCIyl5Zmu",
+      "name": "مستشفى الأمير راشد بن الحسن",
+      "governorate": "Irbid",
+      "from": "governmental",
+      "to": "military",
+      "source": "https://jrms.jaf.mil.jo/contents/Hospitalsar.aspx"
+    },
+    {
+      "id": "iquwXaHFwuXNGUQ6u979",
+      "name": "مستشفى الأميرة هيا بنت الحسين",
+      "governorate": "Ajloun",
+      "from": "governmental",
+      "to": "military",
+      "source": "https://jrms.jaf.mil.jo/contents/Hospitalsar.aspx"
+    },
+    {
+      "id": "pOR7EaUrgCkJifFzsCoW",
+      "name": "مستشفى الأمير علي بن الحسين / الكرك",
+      "governorate": "Karak",
+      "from": "governmental",
+      "to": "military",
+      "source": "https://jrms.jaf.mil.jo/contents/Hospitalsar.aspx"
+    },
+    {
+      "id": "nmNBbuxU0VWcynUtgqyR",
+      "name": "مستشفى الملك طلال",
+      "governorate": "Mafraq",
+      "from": "governmental",
+      "to": "military",
+      "source": "https://jrms.jaf.mil.jo/contents/Hospitalsar.aspx"
+    }
+  ]
+}

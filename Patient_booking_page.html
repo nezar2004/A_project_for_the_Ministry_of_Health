@@ -14,7 +14,7 @@
 	<link rel="stylesheet" href="booking-style.css">
     <script src="amal-core.js"></script>
     <script type="module" src="booking-store.js"></script>
-    <link rel="stylesheet" href="amal-accessibility.css?v=4">
+    <link rel="stylesheet" href="amal-accessibility.css?v=5">
 <script defer src="amal-ui.js"></script>
 </head>
 <body>
@@ -116,7 +116,7 @@
       <li data-i18n="step9_li_4">القسم الطبي</li>
       <li data-i18n="step9_li_5">اسم الطبيب</li>
       <li data-i18n="step9_li_6">التاريخ والوقت</li>
-      <li data-i18n="step9_li_7">التكلفة النهائية إن وجدت</li>
+      <li data-i18n="step9_li_7">تأكيد الرسوم مع الجهة الطبية</li>
     </ul>
     <p data-i18n="step9_desc_2">
       بعد ذلك تدخل بياناتك الشخصية وتضغط على زر تأكيد الحجز لإرسال الطلب بنجاح.
@@ -147,7 +147,7 @@
   <div class="container-fluid">
     <a class="navbar-brand" href="#" id="homeBtn" data-i18n="app_name">🏥 أمل</a>
 
-    <button id="menuToggleBtn" class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+    <button id="menuToggleBtn" class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="القائمة / Menu">
       <span class="navbar-toggler-icon"></span>
     </button>
 
@@ -177,7 +177,7 @@
         </li>
 
         <li class="nav-item">
-          <a class="nav-link" href="#" onclick="document.getElementById('chat-toggle').click()">
+          <a class="nav-link" href="#" data-open-panel="chat">
             <span class="menu-icon">🤖</span>
             <span class="menu-text" data-i18n="chat_title">المساعد الطبي</span>
           </a>
@@ -191,7 +191,7 @@
         </li>
 
         <li class="nav-item">
-          <a class="nav-link" href="#" onclick="document.getElementById('openReminderPanel').click()">
+          <a class="nav-link" href="#" data-open-panel="reminders">
             <span class="menu-icon">🔔</span>
             <span class="menu-text" data-i18n="reminders">التنبيهات</span>
           </a>

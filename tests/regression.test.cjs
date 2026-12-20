@@ -79,6 +79,38 @@ async function bookingDOM() {
 test("booking page loads without missing-element exceptions", async () => {
   const {dom,errors}=await bookingDOM(); assert.deepEqual(errors,[]); dom.window.close();
 });
+
+test("mobile support links open panels directly while landing controls are hidden", async () => {
+  const {dom,w}=await bookingDOM();
+  w.document.getElementById("landingPage").classList.add("d-none");
+  const chat=w.document.getElementById("chat-widget");
+  const reminder=w.document.getElementById("reminderPanel");
+  w.document.querySelector('[data-open-panel="chat"]').click();
+  assert.ok(chat.classList.contains("active"));
+  assert.ok(w.document.getElementById("overlay").classList.contains("active"));
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(chat.inert,false);
+  w.document.querySelector('[data-open-panel="reminders"]').click();
+  assert.ok(reminder.classList.contains("active"));
+  assert.equal(chat.classList.contains("active"),false);
+  w.document.getElementById("overlay").click();
+  assert.equal(reminder.classList.contains("active"),false);
+  dom.window.close();
+});
+
+test("catalog and summary translate labels without changing stored keys or showing unverified fees",async()=>{
+  const {dom,w,ctx}=await bookingDOM();
+  vm.runInContext('bookingState.gov="Amman";bookingState.facilityType="governmental";hospitals=[{docId:"h",id:1,name:"Hospital",gov:"Amman",type:"governmental"}];renderHospitals();bookingState.hospital=hospitals[0];Departments=[{id:1,hospital_id:1,title:"Department",basePrice:12345}];renderDepartments();updateSummaryCard()',ctx);
+  assert.ok(w.document.getElementById("hospList").textContent.includes("مستشفى حكومي — عمّان"));
+  assert.ok(!w.document.getElementById("deptList").textContent.includes("12345"));
+  assert.ok(!w.document.getElementById("deptList").textContent.includes("التكلفة"));
+  assert.ok(w.document.getElementById("summaryCard").textContent.includes("تُؤكَّد رسوم الخدمة"));
+  assert.equal(vm.runInContext("bookingState.gov",ctx),"Amman");
+  w.document.documentElement.lang="en";
+  vm.runInContext("renderHospitals();updateSummaryCard()",ctx);
+  assert.ok(w.document.getElementById("hospList").textContent.includes("Government hospital — Amman"));
+  dom.window.close();
+});
 test("insurance submit reaches doctor selection even without optional note field", async () => {
   const {dom,w,ctx}=await bookingDOM();
   vm.runInContext('bookingState.currentStep=6;bookingState.hasInsurance=true;bookingState.hospital={docId:"h"};bookingState.department={docId:"dept"}',ctx);
@@ -145,7 +177,7 @@ test("booking summary and rescheduled status use the selected language",async()=
   w.document.documentElement.lang="en";
   vm.runInContext("updateSummaryCard()",ctx);
   const summary=w.document.getElementById("summaryCard").textContent;
-  assert.ok(summary.includes("Estimated cost"));assert.ok(summary.includes("Doctor"));
+  assert.ok(summary.includes("Confirm service fees"));assert.ok(summary.includes("Doctor"));
   assert.ok(w.getStatusBadge("RESCHEDULED").includes("Rescheduled"));dom.window.close();
 });
 test("actual DOM account changes cannot mix reminder lists",async()=>{

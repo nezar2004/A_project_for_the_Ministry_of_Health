@@ -4,6 +4,21 @@
   const settings = { country: "JO", timeZone: "Asia/Amman", currency: "JOD" };
   function language() { return root.document?.documentElement?.lang === "en" ? "en" : "ar"; }
   function text(ar, en) { return language() === "en" ? en : ar; }
+  function governorate(value) {
+    const names = {Amman:"عمّان",Irbid:"إربد",Zarqa:"الزرقاء",Balqa:"البلقاء",Karak:"الكرك",Maan:"معان",Tafila:"الطفيلة",Jerash:"جرش",Ajloun:"عجلون",Madaba:"مادبا",Aqaba:"العقبة",Mafraq:"المفرق"};
+    return language() === "ar" ? (names[value] || value || "-") : (value || "-");
+  }
+  function facilityType(value) {
+    const names = {
+      governmental:["مستشفى حكومي", "Government hospital"],
+      private:["مستشفى خاص", "Private hospital"],
+      military:["مستشفى عسكري", "Military hospital"],
+      healthCenter:["مركز صحي", "Health center"],
+      medicalCenter:["مركز طبي", "Medical center"]
+    };
+    const pair = names[value];
+    return pair ? text(...pair) : text("جهة طبية", "Medical facility");
+  }
   function dateInZone(date = new Date()) {
     const parts = new Intl.DateTimeFormat("en-CA", { timeZone: settings.timeZone, year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(date);
     const get = (type) => parts.find(p => p.type === type).value;
@@ -81,5 +96,5 @@
     const pair = labels[String(status || "").toUpperCase()] || labels.PENDING;
     return text(pair[0], pair[1]);
   }
-  root.Amal = { settings, language, text, dateInZone, clockInZone, minutes, slots, doctorKey, occupies, overlaps, lockId, occupied, phone, money, nextOccurrence, readList, userKey, status };
+  root.Amal = { settings, language, text, governorate, facilityType, dateInZone, clockInZone, minutes, slots, doctorKey, occupies, overlaps, lockId, occupied, phone, money, nextOccurrence, readList, userKey, status };
 })(typeof window === "undefined" ? globalThis : window);
