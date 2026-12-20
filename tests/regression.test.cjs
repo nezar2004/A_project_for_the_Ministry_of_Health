@@ -196,7 +196,7 @@ async function doctorDOM() {
   w.AmalBooking={init(){},update:async()=>{},profile:async()=>({name:"Catalog doctor",available:true}),subscribe:()=>()=>{}};
   vm.runInContext(read("amal-core.js"),ctx);
   const module=[...w.document.querySelectorAll("script")].find(s=>s.type==="module");
-  vm.runInContext("(function(){"+stripImports(module.getAttribute("src") ? read(module.getAttribute("src")) : module.textContent)+";window.testDoctor={state,updateBookingStatus,rescheduleSelectedBooking,saveDoctorNotes,findDoctorProfile};})()",ctx);
+  vm.runInContext("(function(){"+stripImports(module.getAttribute("src") ? read(module.getAttribute("src")) : module.textContent)+";window.testDoctor={state,updateBookingStatus,rescheduleSelectedBooking,saveDoctorNotes,findDoctorProfile,refreshDashboard};})()",ctx);
   await new Promise(r=>setImmediate(r));
   return{dom,w,errors};
 }
@@ -208,6 +208,34 @@ test("doctor action failure restores buttons and preserves appointment state",as
   await w.testDoctor.updateBookingStatus("APPROVED");
   assert.equal(state.selectedBooking.status,"PENDING");
   assert.equal(w.document.getElementById("approveButton").disabled,false);dom.window.close();
+});
+
+test("doctor access denial clears records and signs out before starting booking subscription",async()=>{
+  const {dom,w}=await doctorDOM();
+  const state=w.testDoctor.state;state.authUser={uid:"doctor"};
+  state.bookings=[{id:"old",customer_name:"old data"}];
+  let signedOut=0,subscribed=0;
+  w.signOut=async()=>{signedOut++;};
+  w.AmalBooking.profile=async()=>{throw Object.assign(Error("Access denied"),{status:403});};
+  w.AmalBooking.subscribe=()=>{subscribed++;};
+  await w.testDoctor.refreshDashboard();
+  assert.equal(signedOut,1);assert.equal(subscribed,0);
+  assert.equal(state.bookings.length,0);assert.equal(state.doctorProfile,null);
+  assert.equal(w.sessionStorage.getItem("doctorLoginNotice"),"access-denied");
+  dom.window.close();
+});
+
+test("a temporary profile outage does not sign out the doctor or load bookings",async()=>{
+  const {dom,w}=await doctorDOM();
+  w.testDoctor.state.authUser={uid:"doctor"};
+  let signedOut=0,subscribed=0;
+  w.signOut=async()=>{signedOut++;};
+  w.AmalBooking.profile=async()=>{throw Object.assign(Error("Starting"),{status:503});};
+  w.AmalBooking.subscribe=()=>{subscribed++;};
+  await w.testDoctor.refreshDashboard();
+  assert.equal(signedOut,0);assert.equal(subscribed,0);
+  assert.equal(w.document.getElementById("loadingOverlay").classList.contains("hidden"),true);
+  dom.window.close();
 });
 test("doctor cannot reschedule an appointment into the past",async()=>{
   const {dom,w}=await doctorDOM();let writes=0;w.AmalBooking.update=async()=>writes++;
