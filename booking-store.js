@@ -11,7 +11,11 @@ async function request(path, options = {}) {
   });
   const data = await response.json().catch(()=>{throw new Error(Amal.text("الخدمة تستيقظ. أعد المحاولة بعد دقيقة.", "The service is starting. Retry in a minute."))});
   if (auth?.currentUser?.uid !== user.uid) throw new Error(Amal.text("تغيّر الحساب. أعد فتح الصفحة.", "Account changed. Reload the page."));
-  if (!response.ok) throw new Error(data.answer || Amal.text("تعذر إتمام العملية.", "The request could not be completed."));
+  if (!response.ok) {
+    const error = new Error(data.answer || Amal.text("تعذر إتمام العملية.", "The request could not be completed."));
+    error.status = response.status;
+    throw error;
+  }
   return data;
 }
 async function listMine() {

@@ -484,7 +484,17 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebas
 			  showToast("Dashboard synced", "Latest booking data has been loaded successfully.");
 			}
 		  } catch (error) {
-			console.error("Dashboard refresh error:", error);
+			if (error.status === 401 || error.status === 403) {
+              state.unsubscribeBookings?.();
+              state.unsubscribeBookings = null;
+              state.doctorProfile = null;
+              state.bookings = [];
+              renderBookingsTable();
+              window.sessionStorage.setItem("doctorLoginNotice", "access-denied");
+              await signOut(auth);
+              return;
+            }
+            console.error("Dashboard refresh error:", error);
 			setLoading(false);
 			showToast("Loading error", error.message || "Unable to refresh the doctor dashboard.");
 		  }
