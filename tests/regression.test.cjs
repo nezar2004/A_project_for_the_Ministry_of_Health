@@ -5,7 +5,11 @@ const path = require("node:path");
 const vm = require("node:vm");
 const { JSDOM, VirtualConsole } = require(process.env.AMAL_JSDOM || "jsdom");
 const root = path.join(__dirname, "..");
-const read = name => fs.readFileSync(path.join(root, name), "utf8");
+const read = name => {
+  const clean=name.startsWith("../") ? name.slice(3) : name;
+  const file=clean.includes("/") || clean === "service-worker.js" ? clean : clean.endsWith(".html") ? "html/"+clean : clean.endsWith(".js") ? "js/"+clean : clean;
+  return fs.readFileSync(path.join(root,file),"utf8");
+};
 const stripImports = source => source.replace(/^\s*import\s+(?:(?:\{[\s\S]*?\}|[A-Za-z_$][\w$]*)\s+from\s+)?["'][^"']+["'];/gm, "");
 function helpers() { const ctx = vm.createContext({ Intl, Date, console }); vm.runInContext(read("amal-core.js"), ctx); return ctx.Amal; }
 const A = helpers();

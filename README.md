@@ -109,16 +109,33 @@ Amal API (Node.js + Express on Render)
 
 ## ملفات المشروع
 
+`html/` للصفحات الفعلية، و`css/` للتنسيقات، و`js/` لسكربتات الواجهة، و`js/bot/` لواجهة المساعد، و`assets/` للأيقونات. ملفات HTML القديمة في الجذر تحوّل إلى الصفحات الجديدة مع الاحتفاظ بعنوان الاستعلام والجزء المحدد، لتبقى الروابط القديمة صالحة. عدّل الصفحات داخل `html/` فقط.
+
+يبقى `service-worker.js` و`manifest.json` في الجذر للحفاظ على نطاق تطبيق الويب والتخزين دون اتصال.
+
+ملفات السيرفر موجودة في [مستودع السيرفر](https://github.com/nezar2004/A_project_for_the_Ministry_of_Healthjs): مجلد `server/` لخدمات الدخول والحجز وFirebase، ومجلد `bot/` لاتصال Gemini. يبقى ملف تشغيل صغير في الجذر لتوافق أوامر الاستضافة الحالية.
+
+| المجلد | المحتوى |
+| --- | --- |
+| [html/](./html/) | صفحات الرئيسية والمرضى والأطباء |
+| [css/](./css/) | جميع ملفات CSS |
+| [js/](./js/) | منطق الواجهة والترجمة والدخول والحجز |
+| [js/bot/](./js/bot/) | المساعد الطبي والتحكم بلوحات المساندة |
+| [assets/](./assets/) | أيقونات التطبيق |
+| [firebase/](./firebase/) | قواعد قاعدة البيانات والفهارس |
+| [tests/](./tests/) | فحوصات الوظائف والمسارات |
+
+
 | الملف | وظيفته |
 | --- | --- |
-| [index.html](./index.html) | الصفحة الرئيسية وروابط الدخول إلى خدمات المرضى والأطباء |
-| [login_Patient.html](./login_Patient.html) و[patient-auth.js](./patient-auth.js) | تسجيل المريض والدخول واستعادة كلمة المرور |
-| [Patient_booking_page.html](./Patient_booking_page.html) و[booking-page.js](./booking-page.js) | خطوات الحجز وسجل المواعيد وأدوات المريض |
-| [booking-store.js](./booking-store.js) | طلبات الحجز من الواجهة إلى السيرفر |
-| [doctor_login.html](./doctor_login.html) و[doctor-auth.js](./doctor-auth.js) | تسجيل دخول الطبيب |
-| [doctor_dashboard.html](./doctor_dashboard.html) و[doctor-dashboard.js](./doctor-dashboard.js) | عرض الحجوزات وإدارتها |
-| [amal-core.js](./amal-core.js) و[amal-ui.js](./amal-ui.js) | أدوات مشتركة لحساب المواعيد وعرض الواجهة |
-| [emergency-contacts.js](./emergency-contacts.js) و[reminder-popups.js](./reminder-popups.js) | جهات اتصال الطوارئ وإشعارات التذكير |
+| [index.html](./html/index.html) | الصفحة الرئيسية وروابط الدخول إلى خدمات المرضى والأطباء |
+| [login_Patient.html](./html/login_Patient.html) و[patient-auth.js](./js/patient-auth.js) | تسجيل المريض والدخول واستعادة كلمة المرور |
+| [Patient_booking_page.html](./html/Patient_booking_page.html) و[booking-page.js](./js/booking-page.js) | خطوات الحجز وسجل المواعيد وأدوات المريض |
+| [booking-store.js](./js/booking-store.js) | طلبات الحجز من الواجهة إلى السيرفر |
+| [doctor_login.html](./html/doctor_login.html) و[doctor-auth.js](./js/doctor-auth.js) | تسجيل دخول الطبيب |
+| [doctor_dashboard.html](./html/doctor_dashboard.html) و[doctor-dashboard.js](./js/doctor-dashboard.js) | عرض الحجوزات وإدارتها |
+| [amal-core.js](./js/amal-core.js) و[amal-ui.js](./js/amal-ui.js) | أدوات مشتركة لحساب المواعيد وعرض الواجهة |
+| [emergency-contacts.js](./js/emergency-contacts.js) و[reminder-popups.js](./js/reminder-popups.js) | جهات اتصال الطوارئ وإشعارات التذكير |
 | [manifest.json](./manifest.json) و[service-worker.js](./service-worker.js) | تثبيت تطبيق الويب وتخزين ملفات الواجهة مؤقتًا |
 | [firebase/](./firebase/) و[tests/](./tests/) | قواعد الوصول وملفات الاختبار |
 

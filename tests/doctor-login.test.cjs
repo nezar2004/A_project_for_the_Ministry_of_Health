@@ -3,7 +3,11 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const {JSDOM}=require(process.env.AMAL_JSDOM||'jsdom');
 const root=path.join(__dirname,'..');
-const read=file=>fs.readFileSync(path.join(root,file),'utf8');
+const read = name => {
+  const clean=name.startsWith("../") ? name.slice(3) : name;
+  const file=clean.includes("/") || clean === "service-worker.js" ? clean : clean.endsWith(".html") ? "html/"+clean : clean.endsWith(".js") ? "js/"+clean : clean;
+  return fs.readFileSync(path.join(root,file),"utf8");
+};
 const strip=source=>source.replace(/^\s*import\s+\{[\s\S]*?\}\s+from\s+["'][^"']+["'];/gm,'');
 const settle=()=>new Promise(resolve=>setImmediate(resolve));
 function setup(signIn){
