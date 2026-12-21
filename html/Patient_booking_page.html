@@ -1,0 +1,487 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Amal</title>
+	<!-- Successfully clicked the button (Favicon) -->
+    <link rel="icon" type="image/png" href="https://i.pinimg.com/736x/5d/92/f0/5d92f02d4f3ac40b5a1e6cbe59d3740b.jpg">
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.0/css/all.min.css" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="../css/booking-style.css">
+    <script src="../js/amal-core.js"></script>
+    <script type="module" src="../js/booking-store.js"></script>
+    <link rel="stylesheet" href="../css/amal-accessibility.css?v=5">
+<script defer src="../js/amal-ui.js"></script>
+</head>
+<body>
+<div class="info-container">
+  <div class="project-info">
+    <h2 data-i18n="welcome_title">مرحباً بك في نظام أمل</h2>
+    <p data-i18n="welcome_desc">
+      نظام أمل يساعدك على حجز موعدك الطبي بخطوات واضحة وسريعة، مع أدوات مساندة مفيدة مثل
+      التنبيهات، المساعد الطبي، ووسائل الوصول السريع للخدمات الطارئة.
+    </p>
+
+    <ul>
+      <li data-i18n="welcome_li_1">⭐ للعودة إلى الصفحة الرئيسية أثناء الحجز اضغط على شعار أمل</li>
+      <li data-i18n="welcome_li_2">🚑 طلب إسعاف سريع عند الحاجة</li>
+      <li data-i18n="welcome_li_5">🏥 البحث عن أقرب المستشفيات</li>
+      <li data-i18n="welcome_li_6">🤖 مساعد طبي للإجابة عن استفساراتك العامة</li>
+      <li data-i18n="welcome_li_7">🔔 تنبيهات لتذكيرك بالمواعيد المهمة</li>
+	  <li data-i18n="welcome_li_8">☰ انقر على هذا الزر من اجل الوصول الى الازرار </li>
+    </ul>
+  </div>
+
+  <div class="project-info">
+    <h2 data-i18n="step1_title">الخطوة 1: اختيار المحافظة</h2>
+    <p data-i18n="step1_desc">
+      ابدأ بتحديد المحافظة التي تريد الحجز داخلها، حتى يعرض لك النظام الجهات الطبية المتوفرة
+      ضمن نفس المنطقة.
+    </p>
+  </div>
+
+  <div class="project-info">
+    <h2 data-i18n="step2_title">الخطوة 2: اختيار نوع الجهة الطبية</h2>
+    <p data-i18n="step2_desc">
+      اختر نوع الجهة التي تريد الحجز فيها، مثل مستشفى حكومي أو خاص أو عسكري أو مركز صحي،
+      ليتم عرض الخيارات المناسبة لك بدقة.
+    </p>
+  </div>
+
+  <div class="project-info">
+    <h2 data-i18n="step3_title">الخطوة 3: اختيار المستشفى أو المركز</h2>
+    <p data-i18n="step3_desc">
+      ستظهر لك الجهات الطبية المتاحة حسب المحافظة ونوع الجهة المختار، ثم تختار المكان الأنسب
+      لإتمام الحجز.
+    </p>
+  </div>
+
+  <div class="project-info">
+    <h2 data-i18n="step4_title">الخطوة 4: اختيار القسم الطبي</h2>
+    <p data-i18n="step4_desc">
+      اختر القسم المطلوب مثل الباطنية أو الأطفال أو العظام أو الأسنان، حتى يعرض لك النظام
+      الأطباء المتوفرين في هذا التخصص.
+    </p>
+  </div>
+
+  <div class="project-info">
+    <h2 data-i18n="step5_title">الخطوة 5: التأمين الصحي</h2>
+    <p data-i18n="step5_desc">
+      حدّد ما إذا كان لديك تأمين صحي، لأن هذا الخيار قد يؤثر على البيانات المطلوبة وطريقة
+      متابعة الحجز.
+    </p>
+  </div>
+
+  <div class="project-info">
+    <h2 data-i18n="step6_title">الخطوة 6: إدخال بيانات التأمين</h2>
+    <p data-i18n="step6_desc">
+      إذا كان لديك تأمين، أدخل البيانات المطلوبة حتى يتم حفظها مع الطلب بشكل صحيح.
+    </p>
+    <ul>
+      <li data-i18n="step6_li_1">اسم شركة التأمين</li>
+      <li data-i18n="step6_li_2">رقم وثيقة التأمين</li>
+      <li data-i18n="step6_li_3">ملاحظات إضافية عند الحاجة</li>
+    </ul>
+  </div>
+
+  <div class="project-info">
+    <h2 data-i18n="step7_title">الخطوة 7: اختيار الطبيب</h2>
+    <p data-i18n="step7_desc">
+      ستظهر لك قائمة الأطباء المتاحين داخل القسم المختار، مع معلومات تساعدك على اختيار الطبيب
+      المناسب قبل الانتقال للموعد.
+    </p>
+  </div>
+
+  <div class="project-info">
+    <h2 data-i18n="step8_title">الخطوة 8: اختيار التاريخ والوقت</h2>
+    <p data-i18n="step8_desc">
+      اختر اليوم المناسب ثم حدّد الوقت المتاح من القائمة، وبعدها ينتقل النظام بك مباشرة إلى
+      خطوة المراجعة النهائية.
+    </p>
+  </div>
+
+  <div class="project-info">
+    <h2 data-i18n="step9_title">الخطوة 9: مراجعة الحجز وتأكيده</h2>
+    <p data-i18n="step9_desc_1">
+      في هذه المرحلة تظهر لك جميع تفاصيل الحجز لمراجعتها قبل الإرسال النهائي.
+    </p>
+    <ul>
+      <li data-i18n="step9_li_1">المحافظة</li>
+      <li data-i18n="step9_li_2">نوع الجهة الطبية</li>
+      <li data-i18n="step9_li_3">اسم المستشفى أو المركز</li>
+      <li data-i18n="step9_li_4">القسم الطبي</li>
+      <li data-i18n="step9_li_5">اسم الطبيب</li>
+      <li data-i18n="step9_li_6">التاريخ والوقت</li>
+      <li data-i18n="step9_li_7">تأكيد الرسوم مع الجهة الطبية</li>
+    </ul>
+    <p data-i18n="step9_desc_2">
+      بعد ذلك تدخل بياناتك الشخصية وتضغط على زر تأكيد الحجز لإرسال الطلب بنجاح.
+    </p>
+  </div>
+</div>
+
+<!-- صندوق الدردشة -->
+<div id="chat-widget" dir="rtl">
+  <div class="chat-box">
+    <div class="panel-header">
+      <h3 data-i18n="chat_title">المساعد الطبي</h3>
+      <button id="closeChat" type="button">✖</button>
+    </div>
+
+    <div class="chat-body" id="chat-body">
+      <div class="bot-message" data-i18n="chat_welcome">مرحباً، أنا المساعد الطبي. اكتب سؤالك وسأحاول مساعدتك.</div>
+    </div>
+
+    <div class="chat-input">
+      <input type="text" id="user-input" maxlength="800" aria-label="سؤال للمساعد الطبي" data-placeholder="chat_placeholder" placeholder="اكتب استفسارك الطبي هنا..." />
+      <button id="send-btn"></button>
+    </div>
+  </div>
+</div>
+
+<nav class="navbar navbar-expand-lg navbar-dark px-3">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#" id="homeBtn" data-i18n="app_name">🏥 أمل</a>
+
+    <button id="menuToggleBtn" class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="القائمة / Menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a id="myBookingsBtn" class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#bookingsModal">
+            <i class="fas fa-calendar-alt me-1"></i> <span data-i18n="my_bookings">حجوزاتي</span>
+          </a>
+        </li>
+      </ul>
+
+      <ul class="navbar-nav text-center mobile-emergency-menu d-lg-none">
+        <li class="nav-item">
+          <a class="nav-link" href="#" onclick="document.getElementById('btn-call').click()">
+            <span class="menu-icon">🚑</span>
+            <span class="menu-text" data-i18n="emergency_request">طلب إسعاف</span>
+          </a>
+        </li>
+
+
+        <li class="nav-item">
+          <a class="nav-link" href="#" onclick="document.getElementById('btn-hospitals').click()">
+            <span class="menu-icon">🏥</span>
+            <span class="menu-text" data-i18n="nearest_hospitals">أقرب المستشفيات</span>
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="#" data-open-panel="chat">
+            <span class="menu-icon">🤖</span>
+            <span class="menu-text" data-i18n="chat_title">المساعد الطبي</span>
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="#" onclick="logout()">
+            <span class="menu-icon">⏻</span>
+            <span class="menu-text" data-i18n="logout">تسجيل الخروج</span>
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="#" data-open-panel="reminders">
+            <span class="menu-icon">🔔</span>
+            <span class="menu-text" data-i18n="reminders">التنبيهات</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container" id="landingPage">
+  <div class="emergency-container d-none d-lg-flex">
+    <button title="طلب إسعاف" class="em-btn" id="btn-call">🚑</button>
+    <button title="أقرب المستشفيات" class="em-btn" id="btn-hospitals">🏥</button>
+    <button title="المساعد الطبي" class="em-btn" id="chat-toggle">🤖</button>
+    <button class="em-btn logout-btn" onclick="logout()" title="تسجيل الخروج">⏻</button>
+    <button id="openReminderPanel" class="em-btn" title="التنبيهات">🔔</button>
+  </div>
+
+  <div class="modal fade" id="bookingsModal" tabindex="-1" aria-labelledby="bookingsModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="bookingsModalLabel" data-i18n="current_bookings">حجوزاتي الحالية</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+        </div>
+
+        <div class="modal-body" id="bookingsListBody" data-i18n="no_current_bookings">
+          لا توجد حجوزات حالية.
+        </div>
+
+        <div class="modal-footer bookings-footer">
+          <button type="button" class="btn booking-close-btn" data-bs-dismiss="modal" data-i18n="close_btn">
+            إغلاق
+          </button>
+
+          <button type="button" class="btn booking-refresh-btn" onclick="refreshBookings()">
+            <i class="fas fa-rotate-right me-2"></i> <span data-i18n="refresh_btn">تحديث</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+	<div class="text-center mb-3 d-flex gap-2 justify-content-center">
+	  <button id="bookSelfBtn" class="btn btn-main" data-i18n="book_self">
+		🧑 <span data-i18n="book_self">حجز لنفسي</span>
+	  </button>
+
+	  <button id="bookOtherBtn" class="btn btn-outline-main" data-i18n="book_other">
+		👤 <span data-i18n="book_other">حجز لشخص آخر</span>
+	  </button>
+	</div>
+
+	</div>
+
+
+
+<div class="container-app d-none" id="bookingApp">
+  <div class="panel-card">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <div>
+        <h4 class="mb-0" data-i18n="booking_title">احجز موعدك بسهولة</h4>
+        <div class="small text-muted" data-i18n="booking_subtitle">اتبع الخطوات التالية لإتمام الحجز بشكل صحيح.</div>
+      </div>
+      <div>
+        <span class="step-pill" data-step="1">1</span>
+        <span class="step-pill" data-step="2">2</span>
+        <span class="step-pill" data-step="3">3</span>
+        <span class="step-pill" data-step="4">4</span>
+        <span class="step-pill" data-step="5">5</span>
+        <span class="step-pill" data-step="6">6</span>
+        <span class="step-pill" data-step="7">7</span>
+        <span class="step-pill" data-step="8">8</span>
+        <span class="step-pill" data-step="9">9</span>
+      </div>
+    </div>
+
+    <div id="stepsArea">
+      <div id="step-1" class="step-block">
+        <h5 class="mb-3" data-i18n="book_step1">اختر المحافظة</h5>
+        <div id="govList" class="row g-3"></div>
+      </div>
+
+      <div id="step-2" class="step-block d-none">
+        <h5 class="mb-3" data-i18n="book_step2">اختر نوع الجهة الطبية</h5>
+        <div class="row g-3">
+          <div class="col-6 col-md-3">
+            <div class="card select-card p-3 text-center" data-type="governmental">
+              <i class="fas fa-hospital-alt fa-2x mb-2 text-primary"></i>
+              <span data-i18n="government_hospital">مستشفى حكومي</span>
+            </div>
+          </div>
+
+          <div class="col-6 col-md-3">
+            <div class="card select-card p-3 text-center" data-type="private">
+              <i class="fas fa-clinic-medical fa-2x mb-2 text-primary"></i>
+              <span data-i18n="private_hospital">مستشفى خاص</span>
+            </div>
+          </div>
+
+          <div class="col-6 col-md-3">
+            <div class="card select-card p-3 text-center" data-type="healthCenter">
+              <i class="fas fa-plus-square fa-2x mb-2 text-primary"></i>
+              <span data-i18n="health_center">مركز صحي</span>
+            </div>
+          </div>
+
+          <div class="col-6 col-md-3">
+            <div class="card select-card p-3 text-center" data-type="military">
+              <i class="fas fa-shield-alt fa-2x mb-2 text-primary"></i>
+              <span data-i18n="military_hospital">مستشفى عسكري</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="step-3" class="step-block d-none">
+        <h5 class="mb-3" data-i18n="book_step3">المستشفيات والمراكز المتاحة</h5>
+        <div id="hospList" class="row g-3"></div>
+      </div>
+
+      <div id="step-4" class="step-block d-none">
+        <h5 class="mb-3" data-i18n="book_step4">اختر القسم الطبي</h5>
+        <div id="deptList" class="row g-3"></div>
+      </div>
+
+      <div id="step-5" class="step-block d-none">
+        <h5 class="mb-3" data-i18n="book_step5">هل لديك تأمين صحي؟</h5>
+        <div class="mt-3 d-flex gap-2">
+          <button id="insNo" class="btn btn-outline-main"><i class="fas fa-times me-2"></i><span data-i18n="no_btn">لا</span></button>
+          <button id="insYes" class="btn btn-main"><i class="fas fa-check me-2"></i><span data-i18n="yes_btn">نعم</span></button>
+        </div>
+      </div>
+
+      <div id="step-6" class="step-block d-none">
+        <h5 class="mb-3" data-i18n="book_step6">بيانات التأمين</h5>
+        <form id="insForm" class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label" data-i18n="insurance_company">اسم شركة التأمين</label>
+            <input id="insCompany" class="form-control" required maxlength="100">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" data-i18n="policy_number">رقم الوثيقة</label>
+            <input id="insPolicy" class="form-control" required maxlength="100">
+          </div>
+
+          <div class="col-12">
+            <button type="submit" class="btn btn-main">
+              <i class="fas fa-save me-2"></i> <span data-i18n="save_continue">حفظ ومتابعة</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div id="step-7" class="step-block d-none">
+        <h5 class="mb-3" data-i18n="book_step7">اختر الطبيب</h5>
+        <div id="docList" class="row g-3"></div>
+      </div>
+
+      <div id="step-8" class="step-block d-none">
+        <h5 class="mb-3" data-i18n="book_step8">اختر التاريخ والوقت</h5>
+        <div class="row">
+          <div class="col-md-6 mt-2">
+            <label class="form-label" data-i18n="date_label">التاريخ</label>
+            <input type="date" id="apptDate" class="form-control" />
+          </div>
+          <div class="col-md-6 mt-2">
+            <label class="form-label" data-i18n="available_times">الأوقات المتاحة</label>
+            <div id="slotsArea" class="mt-2 d-flex flex-wrap"></div>
+          </div>
+        </div>
+        <div class="mt-2 small text-muted" data-i18n="step8_note">بعد اختيار التاريخ والوقت سيتم نقلك مباشرة إلى خطوة المراجعة.</div>
+      </div>
+
+      <div id="step-9" class="step-block d-none">
+        <h5 class="mb-3" data-i18n="book_step9">مراجعة البيانات</h5>
+        <div id="summaryCard" class="panel-card mb-4 p-4 border border-primary-subtle"></div>
+
+        <h5 class="mb-3" data-i18n="patient_data">بيانات المريض</h5>
+        <form id="custForm" class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label" data-i18n="full_name">الاسم الكامل</label>
+            <input id="custName" class="form-control" required>
+            <span id="custNameError" class="text-danger small"></span>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label" data-i18n="email_label">البريد الإلكتروني</label>
+            <input id="custEmail" type="email" class="form-control" required>
+            <span id="custEmailError" class="text-danger small"></span>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label" data-i18n="phone_label">رقم الهاتف</label>
+            <input id="custPhone" class="form-control" required>
+            <span id="custPhoneError" class="text-danger small"></span>
+          </div>
+
+          <div class="col-12">
+            <label class="form-label" data-i18n="note_label">ملاحظة</label>
+            <textarea id="custNote" class="form-control" rows="2"></textarea>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <hr class="my-4">
+    <div class="d-flex justify-content-between">
+      <button id="prevBtn" class="btn btn-outline-main" disabled>
+        <i class="fas fa-arrow-right me-2"></i> <span data-i18n="prev_btn">السابق</span>
+      </button>
+      <button id="nextBtn" class="btn btn-main">
+        <i class="fas fa-arrow-left me-2"></i> <span data-i18n="next_btn">التالي</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="successModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header bg-success text-white">
+        <h5 class="modal-title"><i class="fas fa-paper-plane me-2"></i> <span data-i18n="success_title">تم إرسال طلب الحجز</span></h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+      </div>
+      <div class="modal-body" id="modalContent"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" data-bs-dismiss="modal" data-i18n="close_btn">إغلاق</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="map" style="width: 100%; height: 500px; border-radius: 15px; margin-top: 20px;"></div>
+
+<div class="text-center mt-3">
+  <p id="findHospitalsBtn"></p>
+</div>
+
+<div id="overlay"></div>
+
+<div id="reminderPanel">
+  <div class="panel-header">
+    <h3 data-i18n="reminders_title">🔔 التنبيهات الطبية</h3>
+    <button id="closeReminderPanel" type="button">✖</button>
+  </div>
+
+  <div id="addForm">
+    <input id="taskName" data-placeholder="reminder_name_placeholder" placeholder="اسم التنبيه">
+
+    <div class="input-wrapper">
+      <input id="taskDate" type="date">
+      <span class="icon">📅</span>
+    </div>
+
+    <div class="input-wrapper">
+      <input id="taskTime" type="time">
+      <span class="icon">⏰</span>
+    </div>
+
+    <select id="remindBefore">
+      <option value="60" data-i18n="before_hour">قبل ساعة</option>
+      <option value="30" data-i18n="before_30">قبل 30 دقيقة</option>
+      <option value="15" data-i18n="before_15">قبل 15 دقيقة</option>
+      <option value="10" data-i18n="before_10">قبل 10 دقائق</option>
+      <option value="5" data-i18n="before_5">قبل 5 دقائق</option>
+    </select>
+
+    <select id="repeatType">
+      <option value="none" data-i18n="repeat_none">بدون تكرار</option>
+      <option value="daily" data-i18n="repeat_daily">يومي</option>
+      <option value="weekly" data-i18n="repeat_weekly">أسبوعي</option>
+    </select>
+
+    <button type="button" onclick="saveReminder()" data-i18n="save_btn">💾 حفظ</button>
+    <button type="button" onclick="showList()" data-i18n="my_reminders">📋 منبهاتي</button>
+  </div>
+
+  <p class="reminder-help" data-i18n="reminder_scope">التنبيهات خاصة بهذا الحساب على هذا الجهاز، وتعمل أثناء فتح الصفحة.</p>
+<div id="listView" style="display:none">
+    <button type="button" onclick="showForm()" data-i18n="add_btn">➕ إضافة</button>
+    <div id="remindersList"></div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script type="module" src="../js/patient-data.js"></script>
+<script src="../js/booking-page.js"></script>
+<script src="../js/bot/medical-assistant.js"></script>
+<script src="../js/booking-i18n.js"></script>
+<script src="../js/reminder-popups.js"></script>
+<script src="../js/emergency-contacts.js"></script>
+</body>
+</html>
